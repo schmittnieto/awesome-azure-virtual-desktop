@@ -11,6 +11,7 @@ A curated list of links and resources for **Azure Virtual Desktop** and its rela
 - [Official](#official)
   - [Important Announcements](#important-announcements)
   - [What's new in Azure Virtual Desktop](#whats-new-in-azure-virtual-desktop)
+  - [Microsoft Ignite 2026](#microsoft-ignite-2026)
   - [Azure Virtual Desktop](#azure-virtual-desktop)
   - [Azure Virtual Desktop Hybrid and Azure Local](#azure-virtual-desktop-hybrid-and-azure-local)
   - [FSLogix](#fslogix)
@@ -59,11 +60,11 @@ A curated list of links and resources for **Azure Virtual Desktop** and its rela
 
 [What's new in Azure Virtual Desktop?](https://learn.microsoft.com/en-us/azure/virtual-desktop/whats-new?wt.mc_id=MVP_579217)
 
-Azure Virtual Desktop receives continuous monthly service updates. Below is a summary of key updates from November 2025 onward.
+Azure Virtual Desktop receives continuous monthly service updates. Below is a summary of key updates from December 2025 onward.
 
 #### Autoscale and Host Pool Management
-- **Azure Virtual Desktop Hybrid** *(Public preview: May 2026; GA: September 2026)* - running session hosts on any on-premises hypervisor (Hyper-V, VMware vSphere, Nutanix AHV) or headless physical Windows Server through Azure Arc, for a service fee of $10 per user per month on top of the usual Windows or RDS user licenses. Windows multi-session, autoscale, power management, Start VM on Connect and session host configuration aren't supported.
-- **Regional host pools** *(GA: September 2026)* - storing host pool metadata in the selected Azure region instead of a shared geographical database, removing cross-region dependencies and limiting the impact of infrastructure issues to the affected region.
+- **Azure Virtual Desktop Hybrid** *(Public preview: May 2026; GA: September 2026; Windows Server 2025 multi-user AI development environments in private preview: November 2026)* - running session hosts on any on-premises hypervisor (Hyper-V, VMware vSphere, Nutanix AHV) or headless physical Windows Server through Azure Arc, for a service fee of $10 per user per month on top of the usual Windows or RDS user licenses. Windows multi-session, autoscale, power management, Start VM on Connect and session host configuration aren't supported.
+- **Regional host pools** *(GA: September 2026; more regions: November 2026)* - storing host pool metadata in the selected Azure region instead of a shared geographical database, removing cross-region dependencies and limiting the impact of infrastructure issues to the affected region. The Azure portal now offers a Regional or Geographical deployment scope for new host pools.
 - **Managed identity support for host pools** *(GA: September 2026)* - using managed identities for session host configuration, autoscale, Start VM on Connect and Azure Virtual Desktop on Azure Local instead of assigning permissions to the Azure Virtual Desktop service principal. A future service update makes it mandatory for adding session hosts to host pools with a session host configuration.
 - **Windows 11, version 26H2 images** *(Available: September 2026)* - Windows 11 Enterprise and Windows 11 Enterprise + Microsoft 365 Apps 26H2 images in Azure Marketplace for new session hosts.
 - **Automated host pools** *(GA: June 2026)* - using a single session host configuration to automatically enforce settings across all session hosts in a pool, updated by editing the configuration instead of each host individually.
@@ -75,25 +76,56 @@ Azure Virtual Desktop receives continuous monthly service updates. Below is a su
 - **App Attach** *(Windows Server 2025 and 2022 support: April 2026; App-V packages with multiple user configuration files: August 2026)* - supports MSIX, Appx and App-V package formats and simplifies the staging and assignment workflow through the Azure portal.
 - **Pin RemoteApp shortcuts to local desktops** *(Public preview: September 2026)* - letting administrators or users pin RemoteApp shortcuts to local desktops for faster access to frequently used apps.
 - **Remote assistance for RemoteApp sessions with Intune Remote Help** *(July 2026)* - letting helpers see and control the published apps a user is running without access to the rest of the desktop.
-- **FSLogix support for cloud-only and external identities** *(Preview: November 2025; GA: May 2026)* - enabling FSLogix profile containers for both cloud-only and external identities in pooled host pools.
-- **Enhanced RemoteApps** *(Preview: November 2025)* - improving RemoteApp behavior with better Windows Snap support, full-screen mode, DPI handling and visual integration with Windows.
+- **FSLogix support for cloud-only and external identities** *(GA: May 2026)* - enabling FSLogix profile containers for both cloud-only and external identities in pooled host pools.
+- **RemoteApp enhancements** *(GA: November 2026)* - improving RemoteApp window moving and resizing, Windows Snap, z-ordering, full-screen behavior and visual integration with the local Windows desktop.
 
 #### Security and Compliance
-- **Display Protection** *(Public preview: September 2026)* - securing the display path between the session host and supported endpoint devices, configurable per host pool in the Azure portal.
+- **Input and Output Protection** *(Display Protection public preview: September 2026; Display Protection GA: November 2026; Input Protection still in preview)* - securing the display path between the session host and supported endpoint devices with Display Protection, configurable per host pool in the Azure portal, while Input Protection (formerly Windows Cloud Keyboard Input Protection) encrypts keystrokes to protect sessions from keyloggers on the local device.
 - **In-session passwordless authentication** *(Android preview: July 2026; macOS preview: August 2026; iOS preview: September 2026)* - completing WebAuthn challenges inside the remote session with passkeys on the local device or a connected security key.
 - **Screen capture protection for web connections** *(August 2026)* - extending screen capture protection to sessions opened from supported web browsers.
-- **Context-based redirections** *(Public preview: June 2026; RemoteApp support preview: October 2026)* - dynamically controlling clipboard, printer, drive and low-level USB redirection based on user identity, device compliance and network conditions through Microsoft Entra authentication context, now for RemoteApp sessions as well as full desktops.
-- **External identity support** *(GA: November 2025; Windows App for US Government GA: April 2026; Android GA: July 2026; macOS GA: September 2026; iOS GA: October 2026)* - allowing external identities to access Azure Virtual Desktop resources with Windows App on every major client platform.
+- **Context-based redirections** *(Public preview: June 2026; RemoteApp support preview: October 2026; GA: November 2026)* - dynamically controlling clipboard, printer, drive and low-level USB redirection based on user identity, device compliance and network conditions through Microsoft Entra authentication context, for full desktops and RemoteApp sessions.
+- **External identity support** *(Windows App for US Government GA: April 2026; Android GA: July 2026; macOS GA: September 2026; iOS GA: October 2026)* - allowing external identities to access Azure Virtual Desktop resources with Windows App on every major client platform.
 - **Centralized RDP Shortpath management** *(GA: January 2026)* - enabling administrators to configure RDP Shortpath transport modes through Microsoft Intune or Group Policy.
 - **RDP Shortpath over Private Link** *(GA: February 2026)* - enabling UDP-based RDP Shortpath connections over Azure Private Link with explicit opt-in.
-- **Windows Cloud Keyboard Input Protection** *(Preview: November 2025)* - encrypting keystrokes at the kernel level to help protect sessions from keylogger malware and endpoint threats.
 
 #### Client Experience
+- **Direct Stream** *(November 2026)* - new name for the cloud streaming technology behind Azure Virtual Desktop and Windows 365, covering RDP Multipath, fast reconnect and graphics encoding. Existing deployments, features and pricing stay the same and no action is required.
 - **TWAIN scanner redirection** *(Public preview: September 2026)* - redirecting supported scanners on local Windows devices into the remote session through high-level redirection, with a better scanning experience than USB redirection.
 - **RAW printing support** *(Public preview: August 2026)* - sending redirected print jobs as RAW instead of XPS for devices such as label printers, reducing the need for printer drivers on session hosts.
 - **Modern Auto-Reconnect** *(Public preview and phased rollout: August 2026)* - preserving session state during temporary network interruptions and automatically restoring connectivity when network conditions improve, powered by RDP Multipath for faster recovery and fewer user-visible disruptions than the traditional reconnect model.
 - **Microsoft Teams media optimization** *(WebRTC-based Teams GA and macOS preview: March 2026)* - reducing latency and improving call quality for meetings running inside AVD sessions through newer optimization architectures.
 - **RDP Shortpath with TURN relay in Azure Government** *(Public preview: September 2026; GA: October 2026)* - providing relayed UDP connectivity when a direct connection isn't possible, which requires allowing 20.140.236.0/22 over UDP 3478 in the network configuration.
+
+### Microsoft Ignite 2026
+
+Announcements from Microsoft Ignite (November 17-20, 2026) that affect Azure Virtual Desktop, Windows 365, Windows App and Intune. Sources: [Ignite 2026 Book of News](https://news.microsoft.com/events/ignite/2026/book-of-news/), [Windows 365 at Ignite 2026 (Tech Community)](https://techcommunity.microsoft.com/blog/windows-itpro-blog/windows-365-at-ignite-2026-introducing-new-cloud-pc-capabilities-for-people-agen/4570006?wt.mc_id=MVP_579217) and [What's new in Microsoft Intune at Microsoft Ignite (Tech Community)](https://techcommunity.microsoft.com/blog/microsoftintuneblog/what%E2%80%99s-new-in-microsoft-intune-at-ignite/4570003?wt.mc_id=MVP_579217).
+
+#### Azure Virtual Desktop and Windows 365
+- **Direct Stream** *(GA)* - the renamed streaming stack behind AVD and Windows 365, with Microsoft reporting about 300% better connection reliability. GPU streaming for GPU-enabled Cloud PCs with NVIDIA RTX PRO 6000 Blackwell, up to two 4K streams at 60 fps, is in limited preview in select regions with a public preview planned for early 2027.
+- **Context-based redirections** *(GA)* - redirection control by Microsoft Entra authentication context for Windows 365, Windows 365 Flex dedicated, AVD and RemoteApp sessions.
+- **Input and Output Protection** *(Display Protection GA; Input Protection in preview)* - securing the display path and keyboard input of Cloud PC and AVD sessions against threats on the local device such as keyloggers.
+- **Windows Server 2025 with AVD Hybrid** *(Private preview)* - multi-user AI development environments on Windows Server, managed through Windows Server and Azure Virtual Desktop infrastructure.
+
+#### Windows 365
+- **Monitoring and reporting in Intune** *(GA)* - a single place to monitor Cloud PC health, connection quality and configuration, with scope tags. Exporting connection and network logs to Azure Monitor is in public preview.
+- **Windows 365 admin assistant** *(Public preview)* - AI experience in the Intune admin center for investigating Cloud PC issues in natural language, starting with connectivity troubleshooting.
+- **Cloud PC Move** *(Public preview)* - moving selected Cloud PCs to another supported region or network without editing the provisioning policy.
+- **License and utilization report** *(Public preview)* - assigned and unassigned licenses by SKU, peak concurrent connections and usage hours for up to 180 days.
+- **Windows 365 Reserve** *(Bulk actions for up to 1,000 Cloud PCs GA; license stacking in private preview from December 2026)* - provisioning or deprovisioning up to 1,000 Reserve Cloud PCs in one request.
+- **Windows 365 Flex shared mode** *(Snapshot-based reset in public preview)* - a snapshot-based reset option for shared Cloud PCs.
+- **WinRE Startup Repair for Cloud PCs** *(Preview planned for early 2027)* - repairing Cloud PCs that fail to boot through the Windows Recovery Environment.
+- **Windows 365 for Agents** *(Persistent Cloud PCs in Frontier private preview; Copilot Studio harness preview from December 2026; Microsoft Foundry preview early 2027)* - Cloud PCs that AI agents use to run apps, now eligible for Copilot Credits.
+- **Windows 365 Link** *(Webex and Zoom VDI plugins in preview from December 2026)* - optimized Webex and Zoom calls on Windows 365 Link devices.
+
+#### Windows App
+- **Mobile Application Management (MAM) for Windows** *(Public preview)* - protecting Cloud PC data with app protection policies when users connect from managed or unmanaged Windows devices.
+- **New in-session connection experience and HID redirection** *(Public preview, opt-in)* - an updated in-session experience in Windows App for Windows and redirection of human interface devices.
+
+#### Microsoft Intune
+- **Windows Server management in Intune** *(Insider preview)* - managing eligible Windows Server machines in Intune, including persistent virtual desktop session scenarios and Windows Autopatch update management for servers and clients.
+- **Enterprise App Management** *(Automatic updates for more Windows apps and app in-use detection in private preview)* - keeping more eligible and verified Windows apps up to date automatically.
+- **CIS benchmark auditing** *(Public preview)* - auditing devices against Center for Internet Security benchmarks in Intune Advanced Analytics.
+- **Vulnerability Remediation Agent** *(Limited public preview)* - AI agent in Intune that helps remediate vulnerabilities on managed devices.
 
 ### Azure Virtual Desktop
 
@@ -120,9 +152,15 @@ Azure Virtual Desktop receives continuous monthly service updates. Below is a su
 - [Watermarking in Azure Virtual Desktop (Microsoft Docs)](https://learn.microsoft.com/en-us/azure/virtual-desktop/watermarking?wt.mc_id=MVP_579217)  
   How to enable QR-code watermarks in RDP sessions to deter and trace unauthorized screen captures.
 - [Configure context-based redirections (Microsoft Docs)](https://learn.microsoft.com/en-us/windows-365/enterprise/context-based-redirections?tabs=azure-virtual-desktop&wt.mc_id=MVP_579217)  
-  Combined Azure Virtual Desktop and Windows 365 guide for controlling clipboard, drive, printer and USB redirection with Microsoft Entra authentication context and Conditional Access, including RemoteApp sessions (preview).
+  Combined Azure Virtual Desktop and Windows 365 guide for controlling clipboard, drive, printer and USB redirection with Microsoft Entra authentication context and Conditional Access, including RemoteApp sessions. Generally available since November 2026.
 - [Screen capture protection (Microsoft Docs)](https://learn.microsoft.com/en-us/azure/virtual-desktop/screen-capture-protection?wt.mc_id=MVP_579217)  
   Policy that prevents client-side tools from capturing session content, relevant for regulated industries.
+- [Display Protection for Windows 365 and Azure Virtual Desktop (Microsoft Docs)](https://learn.microsoft.com/en-us/windows-365/enterprise/display-protection?wt.mc_id=MVP_579217)  
+  How to secure the display path between session hosts or Cloud PCs and supported endpoint devices, configured per host pool. It's the output part of Input and Output Protection and generally available since November 2026.
+- [Input Protection (Microsoft Docs)](https://learn.microsoft.com/en-us/windows-365/enterprise/input-protection?wt.mc_id=MVP_579217)  
+  How to protect keyboard input in remote sessions against keyloggers on the local device (preview), including the RDP property for host pools and the cleanup of the older `fWCIOKeyboardInputProtection` registry setting.
+- [RemoteApp enhancements (Microsoft Docs)](https://learn.microsoft.com/en-us/azure/virtual-desktop/remoteapp-enhancements?wt.mc_id=MVP_579217)  
+  Overview of the RemoteApp window, Snap, z-order and full-screen improvements that became generally available in November 2026.
 - [Licensing Azure Virtual Desktop (Microsoft Docs)](https://learn.microsoft.com/en-us/azure/virtual-desktop/licensing?wt.mc_id=MVP_579217)
   Eligible Windows, Microsoft 365 and Remote Desktop Services licenses for Azure Virtual Desktop deployments.
 - [Security recommendations for Azure Virtual Desktop (Microsoft Docs)](https://learn.microsoft.com/en-us/azure/virtual-desktop/security-recommendations?wt.mc_id=MVP_579217)  
@@ -241,6 +279,14 @@ Azure Virtual Desktop receives continuous monthly service updates. Below is a su
   How to deprovision Cloud PCs in the grace period, now in bulk from the provisioning policy view or the Intune Bulk Action Wizard for Enterprise and Flex dedicated Cloud PCs (GA: October 2026).
 - [Requirements for Azure storage accounts used with Windows 365 (Microsoft Docs)](https://learn.microsoft.com/en-us/windows-365/enterprise/requirements-azure-storage-accounts?wt.mc_id=MVP_579217)
   Requirements for the customer storage accounts that receive Cloud PC snapshots for forensics, compliance and disaster recovery.
+- [Monitor Cloud PCs (Microsoft Docs)](https://learn.microsoft.com/en-us/windows-365/enterprise/monitor-cloud-pcs-overview?wt.mc_id=MVP_579217)
+  Overview of the Cloud PC monitoring and reporting experience in the Intune admin center for health, connection quality and configuration, generally available since November 2026.
+- [Send Windows 365 log data to Azure Storage, Event Hub, or Log Analytics (Microsoft Docs)](https://learn.microsoft.com/en-us/windows-365/enterprise/w365diagnosticsettings?wt.mc_id=MVP_579217)
+  How to export Cloud PC connection, connection error and network logs to Azure Monitor destinations (preview).
+- [Cloud PC Move (Microsoft Docs)](https://learn.microsoft.com/en-us/windows-365/enterprise/move-cloud-pc?wt.mc_id=MVP_579217)
+  How to move selected Cloud PCs to a different supported region or network without changing the provisioning policy (preview).
+- [License and utilization (Microsoft Docs)](https://learn.microsoft.com/en-us/windows-365/enterprise/license-utilization?wt.mc_id=MVP_579217)
+  Report of assigned and unassigned Windows 365 licenses, peak concurrent connections and usage over up to 180 days (preview).
 
 ### Windows 365 Link
 
@@ -455,6 +501,8 @@ Azure Virtual Desktop receives continuous monthly service updates. Below is a su
   Community-run newsletter curated mainly by Aresh Sarkari, with recurring AVD links, Microsoft announcements and contributions from authors such as Johan Vanneuville, Marcel Meurer and Travis Roberts.
 - [Windows365, AVD Weekly News](https://www.linkedin.com/newsletters/windows365-avd-weekly-news-7409581308168806400/)
   LinkedIn newsletter by [Michel Roth](https://www.linkedin.com/in/michelroth/) collecting weekly Windows 365, Azure Virtual Desktop and endpoint management news from Microsoft and community authors.
+- [Golden Image](https://weekly.modern-euc.com/)
+  Weekly EUC digest by Wayne Bellows, Senior TAM at Nerdio, published every Monday with Microsoft releases, community blogs, videos and upcoming deadlines for Azure Virtual Desktop, Windows 365, Intune and Entra. His blog [Modern EUC](https://modern-euc.com/) adds field notes from enterprise AVD and Windows 365 projects.
 - [AskAresh](https://askaresh.com/)
   Blog by Aresh Sarkari with hands-on AVD, Terraform, automation and end-user computing content frequently referenced by the AVD Community Newsletter.
 - [johanvanneuville.com](https://johanvanneuville.com/category/avd/)

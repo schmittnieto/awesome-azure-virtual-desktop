@@ -4,6 +4,8 @@
 # links cannot be validated in CI. They are checked manually when added.
 linkedin.com
 
-# NerdioCon sits behind Cloudflare bot protection and returns HTTP 403 to
-# automated clients. The event is in the past and kept for reference.
+# Nerdio (getnerdio.com) and NerdioCon sit behind Cloudflare bot protection
+# and return HTTP 403 (cf-mitigated: challenge) to automated clients. The
+# pages work in a browser and are checked manually when added.
 nerdiocon\.com
+getnerdio\.com
