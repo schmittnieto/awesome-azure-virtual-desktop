@@ -9,3 +9,8 @@ linkedin.com
 # pages work in a browser and are checked manually when added.
 nerdiocon\.com
 getnerdio\.com
+
+# M365 Con (m365con.net) sits behind Cloudflare and returns HTTP 403 to the
+# GitHub-hosted runners, while it answers 200 from other networks. The page
+# works in a browser and is checked manually when added.
+m365con\.net
