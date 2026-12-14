@@ -35,6 +35,7 @@ A curated list of links and resources for **Azure Virtual Desktop** and its rela
     - [Login VSI](#login-vsi)
     - [Lakeside SysTrack](#lakeside-systrack)
     - [WorkspaceDNA (formerly Rimo3)](#workspacedna-formerly-rimo3)
+    - [FinOps Beacon](#finops-beacon)
   - [Thin Clients](#thin-clients)
     - [IGEL](#igel)
     - [10ZiG](#10zig)
@@ -440,7 +441,7 @@ Announcements from Microsoft Ignite (November 17-20, 2026) that affect Azure Vir
 
 ### Testing and Assessment
 
-*Tools used to test application compatibility, simulate user load and measure session host performance.*
+*Tools used to test application compatibility, simulate user load and measure session host performance and cost.*
 
 #### Login VSI
 
@@ -462,6 +463,11 @@ Announcements from Microsoft Ignite (November 17-20, 2026) that affect Azure Vir
   WorkspaceDNA landing page for automated application compatibility and regression testing in AVD and Windows 365 migration projects. Rimo3 rebranded as WorkspaceDNA in July 2026 and kept its product names (Change360, Patch360 and others).
 - [WorkspaceDNA - Platform Overview](https://www.workspacedna.com/platform)  
   How WorkspaceDNA automates application testing at scale, reducing manual effort and risk for large application portfolios migrating to AVD.
+
+#### FinOps Beacon
+
+- [FinOps Beacon - AVD Cost per User Calculator](https://finopsbeacon.com/avd-cost-per-user)  
+  Free browser worksheet that compares host pool cost per active user across two seven-day periods around a change, plus a KQL query on WVDConnections that counts distinct connected users in each period. It needs no sign-in or upload and works without the paid FinOps Beacon cost scanning service. The page explains the query's limits, such as sessions that stay connected across the period boundary.
 
 ### Thin Clients
 
