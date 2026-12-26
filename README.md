@@ -423,7 +423,7 @@ Announcements from Microsoft Ignite (November 17-20, 2026) that affect Azure Vir
 
 - [Hydra - Landing Page](https://www.loginvsi.com/products/hydra/)  
   Hydra product overview from Login VSI, covering image lifecycle management and AVD host pool automation. Hydra was created by Marcel Meurer at ITProCloud, which has been part of Login VSI since June 2025.
-- [Hydra - Product Documentation](https://docs.loginvsi.com/hydra)  
+- [Hydra - Product Documentation](https://docs.gohydra.com/hydra/)  
   Official Hydra documentation from Login VSI covering installation, configuration and day-to-day operations.
 - [Hydra - Deployment Repository (GitHub)](https://github.com/MarcelMeurer/WVD-Hydra)  
   Public repository with the Hydra deployment templates, release binaries and setup guides. Hydra is a proprietary product. A free community edition covers up to 5 session hosts per host pool, 5 host pools, 100 users and a single tenant. The licensed edition costs $5 per concurrent user per month.
